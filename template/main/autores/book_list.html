@@ -1,0 +1,91 @@
+{%extends 'base.html'%}
+{% block title %}Lista de Libros{% endblock title %}
+
+{% block content %}
+
+<div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;" >
+    <div class="row">
+        <span class="input-group-text p-2 " style="background-color: #8ec9f8;">
+            <div class="col-md-11" >
+                <h4>Lista de Libros</h4>
+            </div>
+            <div class="col-md-1">
+                    <a href="{% url "book_create" %}">
+                        <button  
+                            type="button" class="btn btn-outline-primary">
+                            <span class="bi-plus-square-fill"></span>
+                        </button>
+                    </a>
+            </div>
+        </span>
+    </div>    
+    
+    <div class="row">
+        {% if messages %}
+            <div class="my-3">                
+                {% for message in messages %}
+                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                        role="alert">
+                            {{message}}
+                            <button type="button" class="btn-close" 
+                                data-bs-dismiss="alert"
+                                aria-label="Close"/>
+                    </div>
+                {% endfor %} 
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 table-responsive">
+            <table class="table table-primary table-striped table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th class="col-2">Nombre</th>
+                        <th class="col-2">ISBN</th>
+                        <th class="col-2">Autores</th>
+                        <th class="col-2">
+                            <div class="d-flex justify-content-center">Opciones</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                        <tr>
+                            <td>{{libro.name}}</td>
+                            <td>{{libro.isbn}}</td>
+                            <td>
+                                {% if libro.authors %}
+                                    {% for author in libro.authors.all %}
+                                        {{author.first_name}} {{author.last_name}}
+                                        {% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    Sin autores
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center ">
+                                    <a href="{% url "book_update" libro.id %}">
+                                        <button  
+                                            type="button" class="btn btn-outline-primary me-2">
+                                            <span class="bi bi-pencil"></span>
+                                        </button> 
+                                    </a>
+                                    <a href="{% url "book_delete" libro.id %}">
+                                        <button type="button" class="btn btn-outline-danger ms-2">
+                                            <span class="bi-trash"></span>
+                                        </button>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

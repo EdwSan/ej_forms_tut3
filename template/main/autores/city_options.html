@@ -1,0 +1,7 @@
+{% if cities %} 
+    {% for city in cities %}
+        <option value="{{ city.id }}">{{ city.name }}</option>
+    {% endfor %}
+{% else %}
+        <option value="">--------</option>
+{% endif %}

@@ -1,0 +1,31 @@
+[uwsgi]
+# Proyecto
+chdir = /home/formasempleadosdjango001/www/ej_forms_tut3
+module = ej_forms_tut3.wsgi:application
+
+# Virtualenv
+home = /home/formasempleadosdjango001/www/ej_forms_tut3/venv
+
+# Socket unix
+socket = /run/uwsgi/ej_forms_tut3.sock
+chmod-socket = 660
+chown-socket = www-data:www-data
+vacuum = true
+
+# Master + workers
+master = true
+processes = 4
+threads = 2
+enable-threads = true
+
+# Robustez y logs
+harakiri = 30
+max-requests = 2000
+daemonize = /var/log/uwsgi/ej_forms_tut3.log
+
+# Entorno (puedes depender del EnvironmentFile del service)
+env = DJANGO_SETTINGS_MODULE=ej_forms_tut3.settings
+
+# Limpieza correcta al terminar
+die-on-term = true
+buffer-size = 32768

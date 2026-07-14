@@ -1,0 +1,91 @@
+{%extends 'base.html'%}
+{% load static %}
+{% block title %}Lista de Autores{% endblock title %}
+
+{% block content %}
+  
+<div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;" >
+    <div class="row">
+        <span class="input-group-text p-2 " style="background-color: #8ec9f8;">
+            <div class="col-md-11" >
+                <h4>Lista de autores</h4>
+            </div>
+            <div class="col-md-1">
+                    <a href="{% url "author_create" %}">
+                        <button  
+                            type="button" class="btn btn-outline-primary">
+                            <span class="bi-plus-square-fill"></span>
+                        </button>
+                    </a>
+            </div>
+        </span>
+    </div>
+
+    <div class="row">
+        {% if messages %}
+            <div class="my-3">                
+                {% for message in messages %}
+                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                        role="alert">
+                            {{message}}
+                            <button type="button" class="btn-close" 
+                                data-bs-dismiss="alert"
+                                aria-label="Close"/>
+                    </div>
+                {% endfor %} 
+            </div>
+        {% endif %}
+    </div>
+  
+    <div class="row">
+        <div class="col-md-12 table-responsive" >
+            <table class="table table-primary table-striped table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th scope="col" class="col-2">Nombres</th>
+                        <th scope="col" class="col-2">Apellidos</th>
+                        <th scope="col" class="col-1">Titulo</th>
+                        <th scope="col" class="col-1">Email</th>
+                        <th scope="col" class="col-1">Cumpleaños</th>
+                        <th scope="col" class="col-1">Depto Nac.</th>
+                        <th scope="col" class="col-2">Ciudad Nac.</th>
+                        <th scope="col" class="col-2">
+                            <div class="d-flex justify-content-center">Opciones</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for autor in autores %}
+                        <tr>
+                            <td>{{autor.first_name}}</td>
+                            <td>{{autor.last_name}}</td>
+                            <td>{{autor.title}}</td>
+                            <td>{{autor.email}}</td>
+                            <td>{{autor.birth_date}}</td>
+                            <td>{{autor.born_departament}}</td>
+                            <td>{{autor.born_city}}</td>
+                            <td >
+                                <div class="d-flex justify-content-center">
+                                    <a href="{% url "author_update" autor.id %}">
+                                        <button  
+                                            type="button" class="btn btn-outline-primary me-2">
+                                            <span class="bi bi-pencil"></span>
+                                        </button> 
+                                    </a>
+                                    <a href="{% url "author_delete" autor.id %}">
+                                        <button type="button" class="btn btn-outline-danger ms-2">
+                                            <span class="bi-trash"></span>
+                                        </button>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

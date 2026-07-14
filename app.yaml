@@ -1,0 +1,44 @@
+runtime: python312
+
+entrypoint: gunicorn ej_forms_tut3.wsgi --bind=0.0.0.0:$PORT
+
+env_variables:
+  DJANGO_SETTINGS_MODULE: "ej_forms_tut3.settings"
+  # Puedes agregar aquí otras variables de entorno, como claves secretas o configuración de base de datos
+  APPENGINE_URL: https://mi-proyecto-one.uc.r.appspot.com
+
+handlers:
+- url: /static
+  static_dir: static/
+
+- url: /.*
+  script: auto
+
+# runtime: python
+# env: flex
+
+# entrypoint: gunicorn ej_forms_tut3.wsgi --bind 0.0.0.0:$PORT
+
+# runtime_config:
+#   python_version: 3.12
+
+# env_variables:
+#   DJANGO_SETTINGS_MODULE: "ej_forms_tut3.settings"
+#   # Puedes agregar aquí otras variables de entorno sensibles si lo necesitas
+
+# automatic_scaling:
+#   min_num_instances: 1
+#   max_num_instances: 2
+
+# resources:
+#   cpu: 1
+#   memory_gb: 1
+#   disk_size_gb: 10
+
+# handlers:
+# - url: /static
+#   static_dir: staticfiles/
+
+# - url: /.*
+#   script: auto
+

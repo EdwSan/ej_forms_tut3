@@ -1,0 +1,62 @@
+{%extends 'base.html'%}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    Autor
+{% endblock title %}
+
+{% block content %}
+
+<!-- 
+    enctype="application/x-www-form-urlencoded" <-- (recomendado) m'etodo codificado y efeciente
+    enctype="multipart/form-data" <-- para bajar y subir archivos 
+    --> 
+<form action="{% url "author_create" %}" method="post" enctype="application/x-www-form-urlencoded" >
+    {% csrf_token %}
+    
+    <div class="container border rounded" style="background-color: #E3F2FD; border-radius: 5px;">
+        <div class="row">
+            <span class="input-group-text bg-secundary"  style="background-color: #8ec9f8;">
+                <h4>Datos del autor</h4>
+            </span>
+            <p class="text-muted">
+                <small>Los campos marcados con <span class="text-danger">*</span> son obligatorios.</small>
+            </p>
+            <!-- {% crispy form %} -->
+            <!-- Renderiza cada uno de los campos del formulario del Autor con crispy forms -->
+            <div class="col-md-5">
+                {{ form.first_name|as_crispy_field }}
+            </div>
+            <div class="col-md-5">
+                {{ form.last_name|as_crispy_field }}
+            </div>
+            <div class="col-md-2">
+                {{ form.title|as_crispy_field }}
+            </div>
+            <div class="col-md-3">
+                {{ form.email|as_crispy_field }}
+            </div>
+            <div class="col-md-3">
+                {{ form.birth_date|as_crispy_field }}
+            </div>
+            <div class="col-md-3">
+                {{ form.born_departament|as_crispy_field }}
+            </div>
+            <div class="col-md-3">
+                {{ form.born_city|as_crispy_field }}
+            </div>
+            <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
+                <a href="{% url "author_list_filter4" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                    <span class="bi-x-circle"></span>
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-outline-primary mx-2 col-md-2">
+                    <span class="bi-arrow-up-circle"></span>
+                    Enviar
+                </button>                    
+            </span>
+        </div>
+    </div>
+</form>
+
+{% endblock content %}

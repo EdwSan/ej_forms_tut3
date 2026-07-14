@@ -1,0 +1,245 @@
+{%extends 'base.html'%}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Lista de Autores{% endblock title %}
+
+{% block content %}
+  
+<div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;" >
+    <div class="row">
+        <span class="input-group-text p-2 " style="background-color: #8ec9f8;">
+            <div class="col-md-11" >
+                <h4>Lista de autores</h4>
+            </div>
+            <div class="col-md-1">
+                    <a href="{% url "author_create" %}">
+                        <button  
+                            type="button" class="btn btn-outline-primary">
+                            <span class="bi-plus-square-fill"></span>
+                        </button>
+                    </a>
+            </div>
+        </span>
+    </div>
+
+    <div class="row">
+        {% if messages %}
+            <div class="my-3">                
+                {% for message in messages %}
+                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                        role="alert">
+                            {{message}}
+                            <button type="button" class="btn-close" 
+                                data-bs-dismiss="alert"
+                                aria-label="Close"/>
+                    </div>
+                {% endfor %} 
+            </div>
+        {% endif %}
+    </div>
+  
+    <div class="row">
+        <form method="GET" action="{% url 'author_list_filter3' %}">
+            {% csrf_token %}
+            <div class="col-md-12 table-responsive" >
+                
+                <div class="accordion" id="accordionExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne" style="background-color: #8ec9f8;">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseTwo">
+                                    <h6>Opciones de filtrado de datos </h6>
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" style="background-color: #8ec9f8; border-radius: 5px;" 
+                                aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <div class="container" >
+                                    <!-- Renderiza el formulario de búsqueda para filtrar los autores. -->
+                                    <div class="row g3">                                        
+                                        <!-- {{ form|crispy }} -->
+                                        <div class="col-md-4">
+                                            {{ form.first_name|as_crispy_field }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            {{ form.last_name|as_crispy_field}}
+                                        </div>
+                                        <div class="col-md-2">
+                                            {{ form.title|as_crispy_field}}
+                                        </div>
+                                        <div class="col-md-2">
+                                            {{ form.email|as_crispy_field }}
+                                        </div>
+                                        <div class="col-md-2">
+                                            {{ form.birth_date__gte|as_crispy_field }}
+                                        </div>
+                                        <div class="col-md-2">
+                                            {{ form.birth_date__lt|as_crispy_field }}
+                                        </div>
+                                        <div class="col-md-2">
+                                            {{ form.born_departament|as_crispy_field }}
+                                        </div>
+                                        <div class="col-md-2">
+                                            <!-- Este select será actualizado por HTMX -->
+                                            {{ form.born_city|as_crispy_field }}
+                                        </div>
+                                        <!-- Campo para ordenar los resultados -->
+                                        <div class="col-md-4">
+                                            <label for="ordering">Ordenar por:</label>
+
+                                            <select id="ordering" name="ordering" class="form-select" multiple>
+                                                {% for field, field_label in List_fields_Dict.items %}
+                                                    <option value="{{ field }}"
+                                                        {% if field in selected_ordering %}selected{% endif %}>
+                                                        {{ field_label|capfirst }}
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                            <small class="form-text text-muted">Mantén presionada Ctrl (Windows) o Cmd (Mac) para seleccionar varios.</small>
+                                        </div>
+                                        <div class="col text-center align-self-center">
+                                            <button type="submit" class="btn btn-primary">Buscar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Listar los autores filtrados por los campos seleccionados. -->
+                <table class="table table-primary table-striped table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th scope="col" class="col-2">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'first_name' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'first_name' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=first_name{% endif %}">
+                                    Nombres
+                                    {% if 'first_name' in selected_ordering %}&#8595;{% endif %}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-2">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'last_name' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'last_name' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=last_name{% endif %}">
+                                    Apellidos
+                                    {% if 'last_name' in selected_ordering %}&#8595;{% endif %}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-1">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'title' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'title' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=title{% endif %}">
+                                    Titulo
+                                    {% if 'title' in selected_ordering %}&#8595;{% endif %}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-1">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'email' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'email' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=email{% endif %}">
+                                    email
+                                    {% if 'email' in selected_ordering %}&#8595;{% endif %}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-1">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'birth_date' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'birth_date' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=birth_date{% endif %}">
+                                    Cumpleaños
+                                    {% if 'birth_date' in selected_ordering %}&#8595;{% endif %}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-1">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'born_departament__name' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'born_departament__name' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=born_departament__name{% endif %}">
+                                    Depto Nac.
+                                    {% if 'born_departament__name' in selected_ordering %}&#8595;{% endif %}  
+                                </a>                                
+                            </th>
+                            <th scope="col" class="col-2">
+                                <a href="{% url 'author_list_filter3' %}?{% for key, value in request.GET.items %}{% if key != 'ordering' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}{% if 'born_city__name' in selected_ordering %}{% for o in selected_ordering %}{% if o != 'born_city__name' %}ordering={{ o }}&{% endif %}{% endfor %}{% else %}{% for o in selected_ordering %}ordering={{ o }}&{% endfor %}ordering=born_city__name{% endif %}">
+                                    Ciudad Nac.
+                                    {% if 'born_city__name' in selected_ordering %}&#8595;{% endif %}  
+                                </a>    
+                            </th>
+                            <th scope="col" class="col-2">
+                                <div class="d-flex justify-content-center">Opciones</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for autor in autores %}
+                            <tr>
+                                <td>{{autor.first_name}}</td>
+                                <td>{{autor.last_name}}</td>
+                                <td>{{autor.title}}</td>
+                                <td>{{autor.email}}</td>
+                                <td>{{autor.birth_date}}</td>
+                                <td>{{autor.born_departament}}</td>
+                                <td>{{autor.born_city}}</td>
+                                <td >
+                                    <div class="d-flex justify-content-center">
+                                        <a href="{% url "author_update" autor.id %}">
+                                            <button  
+                                                type="button" class="btn btn-outline-primary me-2">
+                                                <span class="bi bi-pencil"></span>
+                                            </button> 
+                                        </a>
+                                        <a href="{% url "author_delete" autor.id %}">
+                                            <button type="button" class="btn btn-outline-danger ms-2">
+                                                <span class="bi-trash"></span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+    <!-- Visualizar el paginador y el número de autores mostrados. -->
+    <div class="row">
+        <div class="col-md-12 text-center">           
+            {% if is_paginated %}
+                <nav aria-label="Page navigation ">
+
+                    <span class="text-muted">
+                        Mostrando {{ autores.paginator.count }} autores
+                        {% if autores.paginator.count > 0 %}
+                            (página {{ autores.number }} de {{ autores.paginator.num_pages }})
+                        {% endif %} 
+                    </span>
+
+                    {% comment %} Paginación con preservación de filtros y orden {% endcomment %}
+                    <ul class="pagination justify-content-center">
+                        {% if autores.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                href="?page={{ autores.previous_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% for num in autores.paginator.page_range %}
+                            {% if autores.number == num %}
+                                <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                    href="?page={{ num }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                        {{ num }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if autores.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                href="?page={{ autores.next_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+
+                </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

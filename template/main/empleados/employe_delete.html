@@ -1,0 +1,135 @@
+{%extends 'base.html'%}
+{% block title %}Eliminar de Empleado{% endblock title %}
+
+{% block content %}
+
+<form action="{% url "employe_delete" emp.id %}" method="post" enctype="application/x-www-form-urlencoded" >
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{form.non_field_errors}}
+        </div>
+    {% endif %}
+    
+    <div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;">
+        <div class="row">
+            <span class="input-group-text p-2 " style="background-color: #2196F3;" >
+                <h4>Desea eliminar al empleado {{emp.emp_name}}?</h4>
+            </span>
+            
+            <div class="col-md-12">
+                <label for="emp_name" class="form-label">Nombre:</label>
+                <!-- {{form.emp_name}} -->
+                <input type="text" 
+                    class="form-control {% if form.emp_name.errors %}is-invalid{% endif %}" 
+                    id="emp_name" name="emp_name" placeholder="Digite su nombre" 
+                    value="{{form.emp_name.value|default_if_none:''}}" disabled>
+                <!-- Display emp_name error -->
+                {% if form.emp_name.errors %}
+                    <div class="invalid-feedback">
+                        {{form.emp_name.errors}}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <label for="emp_salary" class="form-label">Salario:</label>
+                <!-- {{form.emp_salary}} -->
+                <input type="number" 
+                    class="form-control {% if form.emp_salary.errors %}is-invalid{% endif %}" 
+                    id="emp_salary" name="emp_salary" placeholder="1300000" 
+                    value="{{form.emp_salary.value|default_if_none:''}}" disabled>
+                <!-- Display emp_salary error -->
+                {% if form.emp_salary.errors %}
+                    <div class="invalid-feedback">
+                        {{form.emp_salary.errors}}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <label for="emp_score" class="form-label">Score:</label>
+                {{form.emp_score}}
+                <!-- <input type="number" 
+                    class="form-control {% if form.emp_score.errors %}is-invalid{% endif %}" 
+                    id="emp_score" name="emp_score" placeholder="50" 
+                    value="{{form.emp_score.value|default_if_none:''}}" step="any"> -->
+                <!-- Display emp_score error -->
+                {% if form.emp_score.errors %}
+                    <div class="invalid-feedback">
+                        {{form.emp_score.errors}}
+                    </div>
+                {% endif %} 
+            </div> 
+
+            <div class="col-md-4">
+                <label for="emp_email" class="form-label">Email:</label>
+                <!-- {{form.emp_email}} -->
+                <input type="email" 
+                    class="form-control {% if form.emp_email.errors %}is-invalid{% endif %}" 
+                    id="emp_email" name="emp_email"  
+                    value="{{form.emp_email.value|default_if_none:''}}"  disabled>
+                <!-- Display emp_email error -->
+                {% if form.emp_email.errors %}
+                    <div class="invalid-feedback">
+                        {{form.emp_email.errors}}
+                    </div>
+                {% endif %}
+            </div> 
+
+            <div class="col-md-4">
+                <label for="emp_genero" class="form-label">Genero: </label>
+                {{form.emp_genero}}
+            </div>  
+            <div class="col-md-4">
+                <label for="emp_joining_date" class="form-label">Fecha de ingreso:</label>
+                {{form.emp_joining_date}}
+            </div> 
+            <div class="col-md-4">
+                <label for="emp_ending_date" class="form-label">Fecha de egreso:</label>
+                {{form.emp_ending_date}}
+            </div> 
+            <div class="border rounded m-2 p-1 col-md-4">
+                <label class="form-check-label" for="is_employed">Empleado ?:</label> 
+                {{form.is_employed}}
+                <!-- <input class="form-check-input {% if form.is_employed.errors %}is-invalid{% endif %}" 
+                    type="checkbox" value="{{form.is_employed.value|default_if_none:''}}" id="is_employed" name="is_employed"> -->
+                <!-- Display is_employed error -->
+                {% if form.is_employed.errors %}
+                <div class="invalid-feedback">
+                    {{form.is_employed.errors}}
+                </div>
+                {% endif %}
+            </div>
+            <div class="border rounded m-2 p-1 col-md-6 row" >
+                <label for="emp_position" class="form-label">Cargo:</label>
+                <!-- {{form.emp_position}} -->
+                <div class="col ms-3">
+                    {% for item in form.emp_position %}
+                        <label for="emp_position" class="form-label row {% if form.is_employed.errors %}is-invalid{% endif %}">{{ item }}</label>
+                    {% endfor %}
+                </div>
+                <!-- Display is_employed error -->
+                {% if form.emp_position.errors %}
+                    <div class="invalid-feedback">
+                        {{form.emp_position.errors}}
+                    </div>
+                {% endif %}
+            </div>
+
+            <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
+                <a href="{% url "employe_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                    <span class="bi-x-circle"></span>
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-outline-danger mx-2 col-md-2">
+                    <span class="bi bi-trash"></span>
+                    Eliminar
+                </button>                    
+            </span>
+        </div>
+    </div>
+</form>
+
+{% endblock content %}

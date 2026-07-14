@@ -1,0 +1,70 @@
+{%extends 'base.html'%}
+{% load crispy_forms_tags %}
+{% block title %}Eliminar de autor{% endblock title %}
+
+{% block content %}
+
+<form method="post" enctype="application/x-www-form-urlencoded" >
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ author.id }}">
+    <div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;">
+        <div class="row">
+            <span class="input-group-text p-2 " style="background-color: #2196F3;" >
+                <h4>Desea eliminar al autor {{author.first_name}} {{author.last_name}}?</h4>
+            </span>
+
+            <div class="col-md-6 mb-3 ">
+                <label for="name" class="form-label">Nombres:</label>
+                <input type="text" 
+                    class="form-control " 
+                    id="name" name="name" 
+                    value="{{author.first_name}}" disabled>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="last_name" class="form-label">Apellidos:</label>
+                <input type="text" 
+                    class="form-control" 
+                    id="last_name" name="last_name"
+                    value="{{author.last_name}}" disabled>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="title" class="form-label">Título:</label>
+                <input type="text" 
+                    class="form-control" 
+                    id="title" name="title"
+                    value="{{author.title}}" disabled>
+            </div> 
+
+            <div class="col-md-4 mb-3">
+                <label for="birth_date" class="form-label">Fecha de Nacimiento:</label>
+                <input type="date" 
+                    class="form-control" 
+                    id="birth_date" name="birth_date"
+                    value="{{author.birth_date|date:'Y-m-d'}}" disabled>
+            </div> 
+
+            <div class="col-md-4 mb-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" 
+                    class="form-control {% if author_form.emp_email.errors %}is-invalid{% endif %}" 
+                    id="email" name="email"  
+                    value="{{author.email|default_if_none:''}}" disabled>
+            </div>
+
+            <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
+                <a href="{% url "author_list_filter4" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                    <span class="bi-x-circle"></span>
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-outline-danger mx-2 col-md-2">
+                    <span class="bi-arrow-up-circle"></span>
+                    Eliminar
+                </button>                    
+            </span>
+        </div>
+    </div>
+</form>
+
+{% endblock content %}

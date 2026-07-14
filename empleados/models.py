@@ -1,0 +1,47 @@
+from django.db import models
+#from django.utils import timezone
+
+class Position(models.Model):
+    position_name = models.CharField(max_length=200, blank=True, null=True)
+    position_drecription = models.CharField(max_length=200, blank=True, null=True)
+    def __str__(self):
+        texto = '%s ' % (
+                self.position_name
+                )
+        return texto 
+
+# Create your models here.
+class Employee(models.Model):
+    genero = [
+        ('Masculino', 'Masculino'),
+        ('Femenino', 'Femenino'),
+        ('Otro', 'Otro')
+    ]
+    emp_name = models.CharField(max_length=50, null=False, blank=False)
+    emp_salary = models.IntegerField(null=False, blank=False)
+    emp_score = models.FloatField(null=True, blank=True)
+    is_employed = models.BooleanField(default=False, null=True, blank=True)
+    #emp_telefone = models.CharField(max_length=13, null=True, blank=True)
+    emp_joining_date = models.DateField(null=True, blank=True)
+    emp_ending_date = models.DateTimeField(null=True, blank=True)
+    emp_email = models.EmailField(null=True, blank=True)
+    #emp_file = models.FileField(null=True, blank=True, upload_to='file_uploads/')
+    #emp_image = models.ImageField(null=True, blank=True, upload_to='emp_profile_pics/')
+    #emp_url = models.URLField(null=True, blank=True)
+    emp_genero = models.CharField(choices=genero, null=True, blank=True, max_length=20)
+    emp_position = models.ManyToManyField(Position, null=True, blank=True)
+
+    # def save(self, *args, **kwargs):
+    #     self.emp_joining_date = timezone.now()
+    #     self.emp_ending_date = timezone.now()
+    #     super().save(*args, **kwargs)
+
+    def __str__(self):
+        texto = '%s - %s - %s - %s - %s - %s - %s - %s - %s' % (
+                self.emp_name, self.emp_salary, 
+                self.emp_score, self.is_employed,
+                self.emp_joining_date, self.emp_ending_date,
+                self.emp_email, 
+                self.emp_genero, self.emp_position)
+        return texto 
+
