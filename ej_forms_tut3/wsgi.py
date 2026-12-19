@@ -13,4 +13,5 @@ from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ej_forms_tut3.settings.production')
 
+
 application = get_wsgi_application()
