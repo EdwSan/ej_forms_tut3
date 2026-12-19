@@ -8,6 +8,7 @@ INSTALLED_APPS = [
     'autenticacion.apps.AutenticacionConfig',
     'autores.apps.AutoresConfig',
     'empleados.apps.EmpleadosConfig',
+    'whitenoise.runserver_nostatic',
     'crispy_forms',
     "crispy_bootstrap5",
     'django.contrib.admin',

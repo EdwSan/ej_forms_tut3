@@ -2,6 +2,10 @@ import os
 from pathlib import Path
 from .base import *
 import dj_database_url
+from dotenv  import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = os.environ.get('DJANGO_BASE_DIR', Path(__file__).resolve().parent.parent)
@@ -22,11 +26,10 @@ DEBUG = os.environ.get('DJANGO_DEBUG')
 # This is for Google App Engine
 # ALLOWED_HOSTS = ['formasempleadosdjango001.alwaysdata.net', 'localhost', '127.0.0.1']
 # ALLOWED_HOSTS = ['EdwardSanchez.pythonanywhere.com']
-ALLOWED_HOSTS = ['ej-forms-tut3.onrender.com', 'localhost', '127.0.0.1']
-
-
 # ALLOWED_HOSTS desde entorno (comas separan hostnames)
-#ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+# ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+
+ALLOWED_HOSTS = [ 'localhost', '127.0.0.1', 'web-production-19e87c28.up.railway.app']
 
     
 # Database
@@ -44,20 +47,25 @@ ALLOWED_HOSTS = ['ej-forms-tut3.onrender.com', 'localhost', '127.0.0.1']
 #     )
 # }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': os.environ.get('DATABASE_NAME'),
+#         'USER': os.environ.get('DATABASE_USER'),
+#         'PASSWORD': os.environ.get('DATABASE_PASSWORD'),
+#         'HOST': os.environ.get('DATABASE_HOST'),
+#         'PORT': os.environ.get('DATABASE_PORT'),
+#         'CONN_MAX_AGE': 60,  # Mantiene abierta la conexión 60 segundos para mejorar rendimiento
+#         'OPTIONS': {
+#             'sslmode': 'require' if os.environ.get('DATABASE_SSL_REQUIRE', 'True') == 'True' else 'prefer',
+#         },
+#     } 
+# }
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DATABASE_NAME'),
-        'USER': os.environ.get('DATABASE_USER'),
-        'PASSWORD': os.environ.get('DATABASE_PASSWORD'),
-        'HOST': os.environ.get('DATABASE_HOST'),
-        'PORT': os.environ.get('DATABASE_PORT'),
-        'CONN_MAX_AGE': 60,  # Mantiene abierta la conexión 60 segundos para mejorar rendimiento
-        'OPTIONS': {
-            'sslmode': 'require' if os.environ.get('DATABASE_SSL_REQUIRE', 'True') == 'True' else 'prefer',
-        },
-    } 
+    'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
 }
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
@@ -71,7 +79,9 @@ DATABASES = {
 
 # Static files: en PRODUCCION use STATIC_ROOT y WhiteNoise o nginx
 STATIC_URL = '/static/'
+
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # destino para collectstatic
+
 # Incluir STATICFILES_DIRS solo en modo debug para evitar solapamiento con STATIC_ROOT
 if DEBUG:
     STATICFILES_DIRS = [
@@ -79,14 +89,15 @@ if DEBUG:
     ]
 else:
     STATICFILES_DIRS = []
-
+    
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
 
 # Media files IN PRODUCTION
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+
+CSRF_TRUSTED_ORIGINS = ['http://*','web-production-19e87c28.up.railway.app']
 
 # ADICIONADO POR COPILOT
 
