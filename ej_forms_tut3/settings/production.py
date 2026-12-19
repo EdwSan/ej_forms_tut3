@@ -52,6 +52,7 @@ DATABASES = {
         'PASSWORD': os.environ.get('DATABASE_PASSWORD'),
         'HOST': os.environ.get('DATABASE_HOST'),
         'PORT': os.environ.get('DATABASE_PORT'),
+        'CONN_MAX_AGE': 60,  # Mantiene abierta la conexión 60 segundos para mejorar rendimiento
         'OPTIONS': {
             'sslmode': 'require' if os.environ.get('DATABASE_SSL_REQUIRE', 'True') == 'True' else 'prefer',
         },

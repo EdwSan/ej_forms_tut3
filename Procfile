@@ -1,0 +1,1 @@
+web: python manage.py collectstatic && gunicorn ej_forms_tut3.wsgi

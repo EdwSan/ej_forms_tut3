@@ -10,7 +10,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         help = "Loads  DEPARTAMENTOS data from CSV file"
-        data_depart = settings.BASE_DIR / '../autores' / 'data' / 'TBL_DEPARTAMENTOS_2.csv'
+        data_depart = settings.BASE_DIR / './autores' / 'data' / 'TBL_DEPARTAMENTOS_2.csv'
         with open(data_depart, 'rb') as file:
             raw_data = file.read()
             result = chardet.detect(raw_data)
@@ -31,7 +31,7 @@ class Command(BaseCommand):
                 return
 
         help = "Loads MUNICIPIOS data from CSV file"
-        data_city = settings.BASE_DIR / '../autores' / 'data' / 'TBL_MUNICIPIOS_2.csv'
+        data_city = settings.BASE_DIR / './autores' / 'data' / 'TBL_MUNICIPIOS_2.csv'
         with open(data_city, 'rb') as file:
             raw_data = file.read()
             result = chardet.detect(raw_data)

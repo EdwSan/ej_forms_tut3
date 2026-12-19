@@ -40,7 +40,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'Biblioteca',
         'USER': 'postgres',
-        'PASSWORD': 'cOLOMBIANA*2025',
+        'PASSWORD': 'Colombiana12',
         'HOST': '127.0.0.1',
         'DATABASE_PORT': '5435',
     }
@@ -50,7 +50,7 @@ DATABASES = {
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'Biblioteca',
+#         'NAME': 'biblioteca',
 #         'USER': 'root',
 #         'PASSWORD': 'Colombiana12',
 #         'HOST': 'localhost',  # o la IP del servidor MySQL
