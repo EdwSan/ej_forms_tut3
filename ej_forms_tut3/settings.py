@@ -21,7 +21,7 @@ print("SECRET_KEY:", SECRET_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG desde entorno (False por defecto en producción)
-DEBUG = False
+DEBUG = True
 
 # This is for Google App Engine
 # ALLOWED_HOSTS = ['formasempleadosdjango001.alwaysdata.net', 'localhost', '127.0.0.1']
@@ -34,11 +34,6 @@ ALLOWED_HOSTS = [ 'localhost', '127.0.0.1', 'web-production-19e87c28.up.railway.
 # Application definition
 
 INSTALLED_APPS = [
-    'autenticacion.apps.AutenticacionConfig',
-    'autores.apps.AutoresConfig',
-    'empleados.apps.EmpleadosConfig',
-    'crispy_forms',
-    "crispy_bootstrap5",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -46,6 +41,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_filters',
+    'whitenoise.runserver_nostatic',
+    'autenticacion.apps.AutenticacionConfig',
+    'autores.apps.AutoresConfig',
+    'empleados.apps.EmpleadosConfig',
+    'crispy_forms',
+    "crispy_bootstrap5",
 ]
 
 MIDDLEWARE = [
@@ -59,11 +60,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+ROOT_URLCONF = 'ej_forms_tut3.urls'
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
-
-ROOT_URLCONF = 'ej_forms_tut3.urls'
 
 AUTHENTICATION_BACKENDS = [
     'autenticacion.backends.EmailOrUsernameModelBackend'
@@ -204,6 +204,15 @@ STATICFILES_DIRS = [
     
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# Email
+# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
+}
+
 #Media files
 if DEBUG:
     MEDIA_URL = '/media/'
@@ -219,11 +228,11 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 
-MESSAGE_TAGS = {
-    messages.ERROR:"danger"
-}
+# MESSAGE_TAGS = {
+#     messages.ERROR:"danger"
+# }
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+#DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
