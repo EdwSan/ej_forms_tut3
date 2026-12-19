@@ -1,6 +1,9 @@
+from tkinter import FALSE
+
+from .base import *
+
 import os
 from pathlib import Path
-from .base import *
 import dj_database_url
 from dotenv  import load_dotenv
 
@@ -10,18 +13,20 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = os.environ.get('DJANGO_BASE_DIR', Path(__file__).resolve().parent.parent)
 
-print("Base Dir Local:", BASE_DIR)
+print("BASE_DIR PRODUCCION:", BASE_DIR)
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Get secret key from environment variable for production
 #SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+
+SECRET_KEY = os.getenv('SECRET_KEY')
+
+print("SECRET_KEY:", SECRET_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG desde entorno (False por defecto en producción)
-DEBUG = os.environ.get('DJANGO_DEBUG')
+DEBUG = False
 
 # This is for Google App Engine
 # ALLOWED_HOSTS = ['formasempleadosdjango001.alwaysdata.net', 'localhost', '127.0.0.1']
@@ -82,6 +87,9 @@ STATIC_URL = '/static/'
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # destino para collectstatic
 
+print("STATIC_ROOT:", STATIC_ROOT)
+
+
 # Incluir STATICFILES_DIRS solo en modo debug para evitar solapamiento con STATIC_ROOT
 if DEBUG:
     STATICFILES_DIRS = [
@@ -102,10 +110,10 @@ CSRF_TRUSTED_ORIGINS = ['http://*','web-production-19e87c28.up.railway.app']
 # ADICIONADO POR COPILOT
 
 # Seguridad HTTPS y cookies seguras (activar cuando uses HTTPS) 
-SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True') == 'True'
+#SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True') == 'True'
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
-SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_SECURE_HSTS_SECONDS', '31536000'))  # 1 año
+#SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_SECURE_HSTS_SECONDS', '31536000'))  # 1 año
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 SECURE_BROWSER_XSS_FILTER = True
