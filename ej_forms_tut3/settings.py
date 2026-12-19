@@ -41,7 +41,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_filters',
-    'whitenoise.runserver_nostatic',
     'autenticacion.apps.AutenticacionConfig',
     'autores.apps.AutoresConfig',
     'empleados.apps.EmpleadosConfig',
