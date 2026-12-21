@@ -73,10 +73,10 @@
                     type="checkbox" value="{{form.is_employed.value}}" id="is_employed" name="is_employed"> -->
             </div>
             <div class="border rounded m-2 p-1 col-md-6 row" >
-                <label for="emp_position" class="form-label">Cargo:</label>
-                <!-- {{form.emp_position}} -->
-                {% for item in form.emp_position %}
-                    <label for="emp_position" class="form-label row">{{ item }}</label>
+                <label for="employee_positions" class="form-label">Cargo:</label>
+                <!-- {{form.employee_positions}} -->
+                {% for item in form.employee_positions %}
+                    <label for="employee_positions" class="form-label row">{{ item }}</label>
                 {% endfor %}
             </div> 
 

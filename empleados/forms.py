@@ -16,7 +16,7 @@ class EmployedForm(forms.ModelForm):
             'emp_ending_date',
             'emp_email',
             'emp_genero',
-            'emp_position',
+            'employee_positions',
         ]
 
     def clean_emp_name(self):
@@ -229,21 +229,21 @@ class EmployedForm(forms.ModelForm):
         )
     )
 
-    def clean_emp_position(self):
-        empl_position = self.cleaned_data['emp_position']
-        if empl_position == None:
+    def clean_employee_positions(self):
+        employee_positions = self.cleaned_data['employee_positions']
+        if employee_positions == None:
             raise forms.ValidationError('Este campo no puede ser VACIO.')
-        return empl_position
+        return employee_positions
 
     #ManyToManyField
-    emp_position = forms.ModelMultipleChoiceField(
+    employee_positions = forms.ModelMultipleChoiceField(
         label='Posición',
         queryset=Position.objects.all(),
         widget = forms.CheckboxSelectMultiple(
             attrs={
                 'class':'form-check-input',
-                'id':'emp_position',
-                'name':'emp_position',
+                'id':'employee_positions',
+                'name':'employee_positions',
             }
         )
     )

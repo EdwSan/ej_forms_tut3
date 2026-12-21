@@ -38,10 +38,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
 
-        #Actualizar_tabla(Author, 'autores.csv')
-        #Actualizar_tabla(Book, 'libros.csv')
-        #Actualizar_tabla(Book_Author, 'autores_libros.csv')
-        #Actualizar_tabla(Position, 'posiciones.csv')
+        Actualizar_tabla(Author, 'autores.csv')
+        Actualizar_tabla(Book, 'libros.csv')
+        Actualizar_tabla(Book_Author, 'autores_libros.csv')
+        Actualizar_tabla(Position, 'posiciones.csv')
         Actualizar_tabla(Employee, 'empleados.csv')
         Actualizar_tabla(Employee_Position, 'empleados_posiciones.csv')
 
