@@ -26,7 +26,10 @@ class Author(models.Model):
 class Book(models.Model):
     name = models.CharField('Titulo del libro', max_length=255, unique=True)
     isbn = models.CharField('Código único', max_length=15, unique=True)  
-    authors = models.ManyToManyField(Author)
+    authors = models.ManyToManyField(
+        Author,
+        through='Book_Author',
+    )
 
     def __str__(self):
         return f'{self.name} - {self.isbn}'

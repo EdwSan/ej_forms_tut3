@@ -29,7 +29,10 @@ class Employee(models.Model):
     #emp_image = models.ImageField(null=True, blank=True, upload_to='emp_profile_pics/')
     #emp_url = models.URLField(null=True, blank=True)
     emp_genero = models.CharField(choices=genero, null=True, blank=True, max_length=20)
-    emp_position = models.ManyToManyField(Position, null=True, blank=True)
+    employee_positions = models.ManyToManyField(
+        Position,
+        through='Employee_Position',
+    )
 
     # def save(self, *args, **kwargs):
     #     self.emp_joining_date = timezone.now()
@@ -37,15 +40,15 @@ class Employee(models.Model):
     #     super().save(*args, **kwargs)
 
     def __str__(self):
-        texto = '%s - %s - %s - %s - %s - %s - %s - %s - %s' % (
+        texto = '%s - %s - %s - %s - %s - %s - %s - %s' % (
                 self.emp_name, self.emp_salary, 
                 self.emp_score, self.is_employed,
                 self.emp_joining_date, self.emp_ending_date,
                 self.emp_email, 
-                self.emp_genero, self.emp_position)
+                self.emp_genero)
         return texto 
 
-class Position_Emp(models.Model):
+class Employee_Position(models.Model):
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
     position = models.ForeignKey(Position, on_delete=models.CASCADE)
 

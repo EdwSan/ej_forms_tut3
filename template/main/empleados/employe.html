@@ -116,17 +116,17 @@
             </div>
             <div class="border rounded m-2 p-1 col-md-8 " >
                 <label for="emp_position" class="form-label">Cargo:</label>
-                <!--{{form.emp_position}} -->
+                <!--{{form.employee_positions}} -->
                 
                 <div class="col ms-3">
-                    {% for item in form.emp_position %}
-                        <label for="emp_position"class="form-label row {% if form.is_employed.errors %}is-invalid{% endif %}">{{ item }}</label>
+                    {% for item in form.employee_positions %}
+                        <label for="employee_positions"class="form-label row {% if form.is_employed.errors %}is-invalid{% endif %}">{{ item }}</label>
                     {% endfor %}
                 </div>
                 <!-- Display is_employed error -->
-                {% if form.emp_position.errors %}
+                {% if form.employee_positions.errors %}
                     <div class="invalid-feedback">
-                        {{form.emp_position.errors}}
+                        {{form.employee_positions.errors}}
                     </div>
                 {% endif %}
             </div> 

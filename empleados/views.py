@@ -35,7 +35,7 @@ def employee_data(request):
             #emp_url = form.cleaned_data['emp_url']
             
             emp_genero = form.cleaned_data['emp_genero']
-            emp_position = form.cleaned_data['emp_position']
+            employee_positions = form.cleaned_data['employee_positions']
 
             empl = Employee.objects.create(
                 emp_name = name, 
@@ -43,7 +43,7 @@ def employee_data(request):
                 emp_score = score,
                 emp_email = emp_email,
                 emp_genero = emp_genero,
-                emp_position = emp_position
+                employee_positions = employee_positions
             )
             empl.save()
             return HttpResponse('Los datos fueron salvados del empleado')
@@ -121,7 +121,7 @@ def employee_delete(request, pk=None):
     form.fields['emp_ending_date'].widget.attrs['disabled'] = True
     form.fields['emp_email'].widget.attrs['disabled'] = True
     form.fields['emp_genero'].widget.attrs['disabled'] = True
-    form.fields['emp_position'].widget.attrs['disabled'] = True
+    form.fields['employee_positions'].widget.attrs['disabled'] = True
     if request.method == 'POST':
         emp.delete()
         messages.success(request, "Los datos han sido eliminados correctamente")
