@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from autores.models import Author, Book, book_authors
-from empleados.models import Employee, Position, emp_position
+from autores.models import Author, Book, Book_Author
+from empleados.models import Employee, Position, Position_Emp
 import csv
 import chardet
 
@@ -40,10 +40,10 @@ class Command(BaseCommand):
 
         Actualizar_tabla(Author, 'autores.csv')
         Actualizar_tabla(Book, 'libros.csv')
-        Actualizar_tabla(book_authors, 'autores_libros.csv')
-        Actualizar_tabla(Employee, 'empleados.csv')
+        Actualizar_tabla(Book_Author, 'autores_libros.csv')
         Actualizar_tabla(Position, 'posiciones.csv')
-        Actualizar_tabla(emp_position, 'empleados_posiciones.csv')
+        Actualizar_tabla(Employee, 'empleados.csv')
+        Actualizar_tabla(Position_Emp, 'empleados_posiciones.csv')
 
         self.stdout.write(self.style.SUCCESS("Datos cargados correctamente desde archivos CSV."))
         print("Datos cargados correctamente desde archivos CSV.")
