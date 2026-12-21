@@ -1,1 +1,1 @@
-web: python manage.py migrate --no-input && python manage.py collectstatic --no-input && gunicorn ej_forms_tut3.wsgi
+web: python manage.py collectstatic --no-input && gunicorn ej_forms_tut3.wsgi

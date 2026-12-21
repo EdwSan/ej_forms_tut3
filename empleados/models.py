@@ -45,3 +45,16 @@ class Employee(models.Model):
                 self.emp_genero, self.emp_position)
         return texto 
 
+class Position_Emp(models.Model):
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
+    position = models.ForeignKey(Position, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'{self.employee} - {self.position}'
+
+    class Meta:
+        verbose_name = 'employee position'
+        verbose_name_plural = 'employee positions'
+        constraints = [
+            models.UniqueConstraint(fields=['employee', 'position'], name='unique_employee_position')
+        ]

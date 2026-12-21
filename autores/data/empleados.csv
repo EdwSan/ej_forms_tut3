@@ -1,0 +1,6 @@
+id,emp_name,emp_salary,emp_score,is_employed,emp_joining_date,emp_ending_date,emp_email,emp_genero
+1,Maria Zamora,5000000,86,f,2000-07-14,2026-11-29 19:11:00-05,maria.v@valdi.com,Femenino
+2,Edward Sanchez,3500000,92,f,1999-10-11,2026-11-29 19:13:00-05,saped@gmail.com,Masculino
+3,Viviana Sanchez,4500000,88,f,2018-09-08,2026-11-29 19:14:00-05,vivis@fjg.com,Femenino
+4,Angela Sanchez,3800000,90,f,2024-08-12,2026-11-29 19:16:00-05,angla@dfd.com,Femenino
+5,Diego Sanchez,4000000,91,f,2002-12-16,,dasdfsas@das.gov,Masculino

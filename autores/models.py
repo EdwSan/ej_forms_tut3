@@ -36,6 +36,20 @@ class Book(models.Model):
         verbose_name_plural = 'books'
 
 
+class Book_Author(models.Model):
+    author = models.ForeignKey(Author, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'{self.author} - {self.book}'
+
+    class Meta:
+        verbose_name = 'author book'
+        verbose_name_plural = 'author books'
+        constraints = [
+            models.UniqueConstraint(fields=['author', 'book'], name='unique_author_book')
+        ]
+
 class Departament(models.Model):
     name = models.CharField(max_length=100)
     def __str__(self):
