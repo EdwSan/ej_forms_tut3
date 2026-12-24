@@ -21,7 +21,7 @@ print("SECRET_KEY:", SECRET_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG desde entorno (False por defecto en producción)
-DEBUG = False
+DEBUG = True
 
 # This is for Google App Engine
 # ALLOWED_HOSTS = ['formasempleadosdjango001.alwaysdata.net', 'localhost', '127.0.0.1']
@@ -106,25 +106,25 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#         'NAME': 'Biblioteca',
+#         'NAME': 'biblioteca',
 #         'USER': 'postgres',
-#         'PASSWORD': 'cOLOMBIANA*2025',
+#         'PASSWORD': 'Colombiana12',
 #         'HOST': '127.0.0.1',
 #         'DATABASE_PORT': '5435',
 #     }
 # }
 
 # Configuracion para MySql Local
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'Biblioteca',
-#         'USER': 'admin',
-#         'PASSWORD': 'tu_contraseña',
-#         'HOST': 'localhost',  # o la IP del servidor MySQL
-#         'PORT': '3306',       # puerto por defecto de MySQL
-#     }
-# } 
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'biblioteca',
+        'USER': 'root',
+        'PASSWORD': 'Colombiana12',
+        'HOST': 'localhost',  # o la IP del servidor MySQL
+        'PORT': '3306',       # puerto por defecto de MySQL
+    }
+} 
 
 # Configuracion para Postgree en Servidor Alwaysdata
 #DATABASES = {
@@ -138,9 +138,10 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 #    }
 #}
 
-DATABASES = {
-    'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
-}
+# Configuracion para Postgree en Servidor Railway
+# DATABASES = {
+#     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
+# }
 
 
 # Password validation
@@ -171,8 +172,8 @@ TIME_ZONE = 'America/Bogota'
 USE_I18N = True 
 USE_TZ = True
 DECIMAL_SEPARATOR = '.'
-DATE_FORMAT = ['%Y/%m/%d', '%Y-%m-%d']
-DATE_INPUT_FORMATS = ['%Y/%m/%d', '%Y-%m-%d']
+DATE_FORMAT = ['%Y/%m/%d', ]
+DATE_INPUT_FORMATS = ['%Y/%m/%d', ]
 
 
 # Static files (CSS, JavaScript, Images)

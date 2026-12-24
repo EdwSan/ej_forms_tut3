@@ -4,58 +4,41 @@ from autores.models import Departament, City
 import csv
 import chardet
 
+
+def Actualizar_tabla(nom_tabla, archivo_csv):
+    help = "Cargando {nom_tabla.__name__}  desde archivo {archivo_csv}"
+    print(f"Cargando {nom_tabla.__name__}  desde archivo {archivo_csv}")
+    
+    data = settings.BASE_DIR / 'autores' / 'data' / archivo_csv
+    with open(data, 'rb') as file:
+        raw_data = file.read()
+        result = chardet.detect(raw_data)
+        encoding = result['encoding'] or 'utf-8'
+
+    print(f"Detected encoding: {encoding}")
+
+    with open(data, 'r', encoding=encoding) as csvfile:
+        lector = csv.DictReader(csvfile)
+        
+        for row in lector:
+            # Extrae 'id' si existe para no romper la secuencia autoincremental de la BD
+            id_csv = row.pop('id', 'Sin ID')
+            registro = nom_tabla.objects.create(**row)
+            # Imprime el objeto creado (usando su __str__) y su nuevo ID real en la BD
+            print(f"Dato adicionado {nom_tabla.__name__}: {registro} | ID BD: {registro.id}")
+            
+
+    help = f"La tabla de {nom_tabla.__name__} fue populada con éxito."
+    print(f'La tabla de {nom_tabla.__name__} fue populada con éxito.')
+
 # This command loads department and municipality data from CSV files into the database.
 class Command(BaseCommand):
-    help = "Cargar los datos de archivos CSV -> TBL_DEPARTAMENTOS_2 y TBL_MUNICIPIOS_2"
+    help = "Cargar los datos de archivos CSV "
 
     def handle(self, *args, **options):
-        help = "Loads  DEPARTAMENTOS data from CSV file"
-        data_depart = settings.BASE_DIR / './autores' / 'data' / 'TBL_DEPARTAMENTOS_2.csv'
-        with open(data_depart, 'rb') as file:
-            raw_data = file.read()
-            result = chardet.detect(raw_data)
-            encoding = result['encoding']
 
-            if encoding:
-                print(f"Detected encoding: {encoding}")
-                # Open the CSV file with the detected encoding
-                with open(data_depart, 'r', encoding=encoding) as csvfile:
-                    reader = csv.reader(csvfile)
-                    for row in reader:
-                        Departament.objects.get_or_create(id=row[0], name=row[1])
-                        print(f"Added Depto: {row[1]} with ID: {row[0]}")
-                print('La tabla de departamentos fue populada con éxito.')
-            else:
-                self.stdout.write(self.style.ERROR("Could not detect encoding of the CSV file TBL_DEPARTAMENTOS_2.csv."))
-                print("Could not detect encoding of the CSV file TBL_DEPARTAMENTOS_2.csv.")
-                return
+        Actualizar_tabla(Departament, 'TBL_DEPARTAMENTOS_2.csv')
+        Actualizar_tabla(City, 'TBL_MUNICIPIOS_2.csv')
 
-        help = "Loads MUNICIPIOS data from CSV file"
-        data_city = settings.BASE_DIR / './autores' / 'data' / 'TBL_MUNICIPIOS_2.csv'
-        with open(data_city, 'rb') as file:
-            raw_data = file.read()
-            result = chardet.detect(raw_data)
-            encoding = result['encoding']
-
-            if encoding:
-                print(f"Detected encoding: {encoding}")
-                # Open the CSV file with the detected encoding
-                with open(data_city, 'r', encoding=encoding) as csvfile:
-                    reader = csv.reader(csvfile)
-                    for row in reader:
-                        departament = Departament.objects.get(id=row[2])
-                        print(f"Depto: {departament} with ID: {row[2]}")
-                        if not departament:
-                            print(f"Department {row[2]} not found for city {row[1]}")
-                            continue
-                        else:
-                            City.objects.get_or_create(id=row[0], name=row[1], departament=departament)
-                            print(f"Add city: {row[1]} con ID: {row[0]} del departament {departament.name}")
-                    print('The table City is populated successfully')
-            else:
-                self.stdout.write(self.style.ERROR("Could not detect encoding of the CSV file TBL_DEPARTAMENTOS_2.csv."))
-                print("Could not detect encoding of the CSV file TBL_DEPARTAMENTOS_2.csv.")
-                return
-
-        self.stdout.write(self.style.SUCCESS("Data loaded successfully from CSV files."))
-        print("Data loaded successfully from CSV files.")
+        self.stdout.write(self.style.SUCCESS("Datos cargados correctamente desde archivos CSV."))
+        print("Datos cargados correctamente desde archivos CSV.")

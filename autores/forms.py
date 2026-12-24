@@ -1,5 +1,7 @@
 from django import forms
 from django.forms import ModelForm
+from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
 from .models import Author, Book
 from .models import Departament, City
 
@@ -166,6 +168,137 @@ class AuthorFormFilter(forms.ModelForm):
             self.fields["born_city"].queryset = City.objects.none()
     
 
+class AuthorTransferWidget(forms.SelectMultiple):
+    def render(self, name, value, attrs=None, renderer=None):
+        attrs = attrs or {}
+        original_attrs = attrs.copy()
+        original_attrs["data-author-original"] = "true"
+        original_attrs["style"] = "display: none;"
+        original_select = super().render(
+            name,
+            value,
+            attrs=original_attrs,
+            renderer=renderer,
+        )
+
+        selected_values = set(self.format_value(value))
+        available_options = []
+        assigned_options = []
+
+        for option_value, option_label in self.choices:
+            option = (str(option_value), option_label)
+            if str(option_value) in selected_values:
+                assigned_options.append(option)
+            else:
+                available_options.append(option)
+
+        available_html = format_html_join(
+            "",
+            '<option value="{}">{}</option>',
+            available_options,
+        )
+        assigned_html = format_html_join(
+            "",
+            '<option value="{}">{}</option>',
+            assigned_options,
+        )
+
+        script = mark_safe(
+            """
+            (function () {
+                const script = document.currentScript;
+                const root = script.parentElement;
+                const original = root.querySelector("[data-author-original]");
+                const search = root.querySelector("[data-author-search]");
+                const available = root.querySelector("[data-author-available]");
+                const assigned = root.querySelector("[data-author-assigned]");
+                const addButton = root.querySelector("[data-author-add]");
+                const removeButton = root.querySelector("[data-author-remove]");
+
+                function syncOriginal() {
+                    const assignedValues = new Set(
+                        Array.from(assigned.options, option => option.value)
+                    );
+                    Array.from(original.options).forEach(option => {
+                        option.selected = assignedValues.has(option.value);
+                    });
+                }
+
+                function moveSelected(source, target) {
+                    Array.from(source.selectedOptions).forEach(option => {
+                        option.selected = false;
+                        target.appendChild(option);
+                    });
+                    syncOriginal();
+                }
+
+                search.addEventListener("input", () => {
+                    const term = search.value.toLowerCase();
+                    Array.from(available.options).forEach(option => {
+                        option.hidden = !option.text.toLowerCase().includes(term);
+                    });
+                });
+
+                addButton.addEventListener("click", () => {
+                    moveSelected(available, assigned);
+                });
+
+                removeButton.addEventListener("click", () => {
+                    moveSelected(assigned, available);
+                });
+
+                syncOriginal();
+            })();
+            """
+        )
+
+        return format_html(
+            '<div data-author-transfer="true" class="border rounded p-3">'
+            '<div class="mb-3">'
+            '<label for="authors_search" class="form-label">'
+            'Buscar autores disponibles'
+            '</label>'
+            '<input id="authors_search" data-author-search="true" '
+            'class="form-control" type="search" '
+            'placeholder="Digite nombre o apellido">'
+            '</div>'
+            '<div class="row g-3">'
+            '<div class="col-md-5">'
+            '<label for="authors_available" class="form-label">'
+            'Autores disponibles'
+            '</label>'
+            '<select id="authors_available" data-author-available="true" '
+            'class="form-select" multiple size="8">{}</select>'
+            '</div>'
+            '<div class="col-md-2 d-flex flex-column justify-content-center gap-2">'
+            '<button type="button" data-author-add="true" '
+            'class="btn btn-outline-primary">Agregar &raquo;</button>'
+            '<button type="button" data-author-remove="true" '
+            'class="btn btn-outline-secondary">&laquo; Quitar</button>'
+            '</div>'
+            '<div class="col-md-5">'
+            '<label for="authors_assigned" class="form-label">'
+            'Autores asignados al libro'
+            '</label>'
+            '<select id="authors_assigned" data-author-assigned="true" '
+            'class="form-select" multiple size="8">{}</select>'
+            '</div>'
+            '</div>'
+            '{}'
+            '<script>{}</script>'
+            '</div>',
+            available_html,
+            assigned_html,
+            original_select,
+            script,
+        )
+
+
+class AuthorMultipleChoiceField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj):
+        return f"{obj.first_name} {obj.last_name}"
+
+
 class BookForm(ModelForm):
     class Meta:
         model = Book
@@ -201,15 +334,15 @@ class BookForm(ModelForm):
     )
 
     #ModelMultipleChoiceField
-    authors = forms.ModelMultipleChoiceField(
+    authors = AuthorMultipleChoiceField(
         queryset=Author.objects.all(),
         label="Autores",
         required=False,
-        widget=forms.SelectMultiple(
+        widget=AuthorTransferWidget(
             attrs={
                 'class':'form-select',
                 'id':'authors',
                 'name':'authors',
             }
-        )
+        ),
     )

@@ -1,7 +1,7 @@
 {% load static %}
 
 <!doctype html>
-<html lang="es">
+<html lang="es" background-color="#e3f2fd" data-bs-theme="light" style="background-color: #1a6da8;">
 
 <head>
   <meta charset="UTF-8">
@@ -12,6 +12,18 @@
   <title>
     {% block title %}{% endblock title %}
   </title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-image: url("{% static '/images/pexels-diva.jpg' %}");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+  </style>
   
   {% block css %} 
     <link rel="canonical" href="https://icons.getbootstrap.com/">
@@ -24,10 +36,10 @@
     <script src="https://unpkg.com/htmx.org@1.9.2"></script>
   {% endblock js %}
 
-</head>
+</head >
 
 <body>
-  <nav class="navbar navbar-expand-lg navbar-secundary bg-primary mb-3" data-bs-theme="dark">
+  <nav class="navbar navbar-expand-lg navbar-secundary bg-primary bg mb-3" data-bs-theme="dark">
     <!-- <nav class="navbar " style="background-color: #e3f2fd;" data-bs-theme="light"> -->
     <div class="container-fluid">
         <!-- Navbar brand on the left side -->
@@ -96,6 +108,7 @@
 
   <div class="container-sm">
     {% block content %}
+    
     {% endblock content %}
   </div>
 

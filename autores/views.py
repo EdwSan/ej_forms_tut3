@@ -10,6 +10,7 @@ from .filters import AuthorFilter, AuthorFilter2
 from django.core.paginator import Paginator
 from django.contrib.auth.mixins import LoginRequiredMixin
 
+Num_Author_Pages = 50  # Número de autores por página para la paginación
 
 # Vistas de Author con funciones
 
@@ -50,17 +51,21 @@ def author_list(request):
 #List author with filter
 @login_required
 def author_list_filter(request):
+
     autores = Author.objects.all()
+    
     fromdate = request.GET.get('fromdate')
     todate = request.GET.get('todate')
     if fromdate and todate:
         autores = Author.objects.filter(birth_date__range=[fromdate, todate])
+    
     return render(request, 'main/autores/author_list_filter.html', {'autores':autores, 'fromdate': fromdate, 'todate': todate})
 
 
 #List author with filter2
 @login_required
 def author_list_filter2(request):
+    
     autores = Author.objects.all()
 
     # Guardar los valores para filtrar por título, nombre, apellido y rango de fechas
@@ -72,7 +77,7 @@ def author_list_filter2(request):
 
     #Setup Paginator
     is_paginated = True
-    paginator = Paginator(autores, 3)  # Show 10 authors per page
+    paginator = Paginator(autores, Num_Author_Pages)  # Show 50 authors per page
     page_number = request.GET.get('page')
     autores = paginator.get_page(page_number)
 
@@ -120,7 +125,7 @@ def author_list_filter3(request):
 
     #Setup Paginator
     is_paginated = True
-    paginator = Paginator(autores, 3)  # Show 3 authors per page
+    paginator = Paginator(autores, Num_Author_Pages)  # Show 50 authors per page
     page_number = request.GET.get('page')
     autores = paginator.get_page(page_number)
 
@@ -288,7 +293,7 @@ class AuthorListViewFilter(LoginRequiredMixin, ListView):
     model = Author
     template_name = 'main/autores/author_list_filter4.html'
     context_object_name = 'autores'
-    paginate_by = 3
+    paginate_by = Num_Author_Pages  # Show 50 authors per page
     is_paginated = True
 
 

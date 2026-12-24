@@ -12,9 +12,9 @@ class Author(models.Model):
     last_name = models.CharField(max_length=50, blank=True, null=True)
     title = models.CharField(max_length=3, choices=TITLE_CHOICES)
     birth_date = models.DateField(blank=True, null=True)
+    email = models.EmailField(null=True, blank=True)
     born_departament = models.ForeignKey('Departament', on_delete=models.PROTECT, null=False, blank=False)
     born_city = models.ForeignKey('City', on_delete=models.PROTECT, null=False, blank=False)
-    email = models.EmailField(null=True, blank=True)
 
     def __str__(self):
         return f'{self.first_name} {self.last_name} - {self.email}'

@@ -189,7 +189,8 @@ class AuthorFilter2(django_filters.FilterSet):
     # It uses a ModelChoiceFilter to allow selection from a dropdown of City objects    
     born_city = django_filters.ModelChoiceFilter(
         field_name='born_city',
-        queryset=City.objects.all(),
+        queryset=City.objects.all(), 
+        empty_label="------",
         label='Ciudad de nacimiento',
         widget=forms.Select(
             attrs={
