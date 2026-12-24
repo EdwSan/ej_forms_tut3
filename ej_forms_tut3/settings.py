@@ -115,16 +115,16 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 # }
 
 # Configuracion para MySql Local
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'biblioteca',
-        'USER': 'root',
-        'PASSWORD': 'Colombiana12',
-        'HOST': 'localhost',  # o la IP del servidor MySQL
-        'PORT': '3306',       # puerto por defecto de MySQL
-    }
-} 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'biblioteca',
+#         'USER': 'root',
+#         'PASSWORD': 'Colombiana12',
+#         'HOST': 'localhost',  # o la IP del servidor MySQL
+#         'PORT': '3306',       # puerto por defecto de MySQL
+#     }
+# } 
 
 # Configuracion para Postgree en Servidor Alwaysdata
 #DATABASES = {
@@ -139,9 +139,9 @@ DATABASES = {
 #}
 
 # Configuracion para Postgree en Servidor Railway
-# DATABASES = {
-#     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
-# }
+DATABASES = {
+    'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
+}
 
 
 # Password validation
@@ -186,12 +186,6 @@ DATE_INPUT_FORMATS = ['%Y/%m/%d', ]
 #    BASE_DIR / "static",
 #]
 
-
-# En produccion
-# STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # For production
-# STATICFILES_DIRS = [
-#       os.path.join(BASE_DIR, 'static'), # For development
-# ]
 
 
 # Static files: en PRODUCCION use STATIC_ROOT y WhiteNoise o nginx
