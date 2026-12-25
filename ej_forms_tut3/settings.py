@@ -138,7 +138,8 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 #    }
 #}
 
-# Configuracion para Postgree en Servidor Railway
+# Configuracion para Postgree en 
+# SERVIDOR DE RAILWAY
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
 }
