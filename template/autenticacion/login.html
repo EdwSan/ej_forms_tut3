@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card border-primary mt-3 mb-3 col-md-6">
+    <div class="container ">
+        {% if messages %}
+            <div class="my-3">                
+                {% for message in messages %}
+                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                        role="alert">
+                            {{message}}
+                            <button type="button" class="btn-close" 
+                                data-bs-dismiss="alert"
+                                aria-label="Close"/>
+                    </div>
+                {% endfor %} 
+            </div>
+        {% endif %}
+        <form method="post" action="{% url "login" %}" class="row" >
+            {% csrf_token %}
+
+            <span class="input-group-text mb-2 bg-primary">
+                <h4>Login de usuario</h4>
+            </span>
+
+            <div class="col-md-12">
+                <label for="username" class="form-label">Username and Email</label>
+                <input type="text" class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                    id="username" name="username" placeholder="Enter your username" 
+                    value="{{form.username.value|default_if_none:''}}">
+                            <!-- Display usernmae error -->
+                {% if form.username.errors %}
+                    <div class="invalid-feedback">
+                        {{form.username.errors}}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-12">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" 
+                    id="password" name="password" placeholder="Enter your password"
+                    value="{{form.password.value|default_if_none:''}}">
+            </div>
+            
+            <span class="input-group-text mt-2">
+                <div class="col align-items-start">
+                    <button type="submit" class="btn btn-primary col-md-2">
+                        Enviar
+                    </button>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-primary col-md-2">Cancelar</a>
+                    
+                </div>
+            </span>
+        </form>
+    </div>
+</div>
+{% endblock content %}

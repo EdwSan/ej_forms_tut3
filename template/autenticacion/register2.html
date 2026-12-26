@@ -1,0 +1,54 @@
+{%extends 'base.html'%}
+{% block title %}Registro de usuario{% endblock title %}
+
+{% block content %}
+
+<div class="card border-primary mt-3 mb-3 col-md-6">
+    <div class="container">
+        <form action="{% url 'register' %}" method="post" class="row">
+            {% csrf_token %} 
+            <span class="input-group-text mb-2 bg-primary">
+                <h4>Registro Usuario</h4>
+            </span>
+            <div class="col-md-6">
+                <label for="username" class="form-label">Usuario:</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Digite su nombre de usuario">
+            </div>
+        
+            <div class="col-md-6">
+                <label for="first_name" class="form-label">Nombre: </label>
+                <input type="text" class="form-control" id="first_name" name="first_name" placeholder="Entre su nombre">
+            </div>
+            <div class="col-md-6">
+                <label for="last_name" class="form-label">Apellido: </label>
+                <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Entre su apellido">
+            </div>
+        
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email: </label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Entre su email">
+            </div>
+            <div class="col-md-6">
+                <label for="password1" class="form-label">Password: </label>
+                <input type="password" class="form-control" id="password1" name="password1" placeholder="Digite su password">
+            </div>
+            <div class="col-md-6">
+                <label for="password2" class="form-label">Confirmar password:</label>
+                <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirmar su password">
+            </div>  
+
+            <span class="input-group-text mt-2">
+                <div class="col align-items-start">
+                    <button type="submit" class="btn btn-primary col-md-2">
+                        Enviar
+                    </button>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-primary col-md-2">Cancelar</a>
+                    
+                </div>
+            </span>
+            
+        </form>
+    </div>    
+</div>
+{% endblock content %}

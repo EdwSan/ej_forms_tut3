@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+{% block title %}Eliminar libro{% endblock title %}
+
+{% block content %}
+
+<form action="{% url "book_delete" book.id %}" method="post" enctype="application/x-www-form-urlencoded" >
+    {% csrf_token %}
+    
+    <div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;">
+        <div class="row">
+            <span classs="input-group-text p-2 " style="background-color: #2196F3;" >
+                <h4>Desea eliminar el Libro {{book.name}}?</h4>
+            </span>
+
+                {{book_form}} 
+
+            <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
+                <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                    <span class="bi bi-x-circle"></span>
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-outline-danger mx-2 col-md-2">
+                    <span class="bi bi-trash"></span>
+                    Eliminar
+                </button>                    
+            </span>
+        </div>
+    </div>
+</form>
+
+{% endblock content %}
