@@ -356,3 +356,57 @@ class BookForm(ModelForm):
             }
         ),
     )
+
+
+class BookFormSingle(ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["authors"].queryset = self.instance.authors.all()
+        else:
+            self.fields["authors"].queryset = Author.objects.none()
+
+    class Meta:
+        model = Book
+        fields = ["name", "isbn", "authors"]
+
+    #CharField
+    name = forms.CharField(
+        max_length=50,
+        label="Nombre del libro",
+        required=True,
+        widget=forms.TextInput(
+            attrs={
+                'class':'form-control',
+                'id':'name',
+                'name':'name',
+                'placeholder':'Digite el nombre del libro'
+            }
+        )
+    )
+    #CharField
+    isbn = forms.CharField(
+        max_length=50,
+        label="ISBN",
+        required=True,
+        widget=forms.TextInput(
+            attrs={
+                'class':'form-control',
+                'id':'isbn',
+                'name':'isbn',
+                'placeholder':'Digite el ISBN del libro'
+            }
+        )
+    )
+    #ManyToManyField
+    authors = forms.ModelMultipleChoiceField(
+        label='Autores',
+        queryset=Author.objects.all(),
+        widget = forms.SelectMultiple(
+            attrs={
+                'class':'form-select',
+                'id':'authors',
+                'name':'authors',
+            }
+        )
+    )

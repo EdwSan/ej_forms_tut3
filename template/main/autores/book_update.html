@@ -1,5 +1,6 @@
 {%extends 'base.html'%}
-{% block title %}Detalle de Autor{% endblock title %}
+{% load crispy_forms_tags %}
+{% block title %}Modificar libro{% endblock title %}
 
 {% block content %}
 
@@ -11,25 +12,31 @@
 <form action="{% url "book_update" book.id %}" method="post" enctype="application/x-www-form-urlencoded" >
     {% csrf_token %}
     
-    <div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;">
-        <div class="row">
-            <span class="input-group-text p-2 " style="background-color: #2196F3;" >
-                <h4>Modificar libro</h4>
-            </span>
-            
-            {{book_form}}
+    <div class="card   ">
 
-            <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
-                <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
-                    <span class="bi bi-x-circle"></span>
-                    Cancelar
-                </a>
-                <button type="submit" class="btn btn-outline-primary mx-2 col-md-2">
-                    <span class="bi bi-check-circle"></span>
-                    Modificar
-                </button>                    
-            </span>
+        <div class="card-header text-bg-primary">
+            <h4>Modificar libro</h4>
         </div>
+        
+        <div class="card-body"  style="background-color: #E3F2FD;">  
+            <div class="row">
+                
+                {{book_form}}
+
+            </div>
+        </div>
+
+        <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
+            <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                <span class="bi bi-x-circle"></span>
+                Cancelar
+            </a>
+            <button type="submit" class="btn btn-outline-primary mx-2 col-md-2">
+                <span class="bi bi-check-circle"></span>
+                Modificar
+            </button>
+        </div>
+
     </div>
 </form>
 

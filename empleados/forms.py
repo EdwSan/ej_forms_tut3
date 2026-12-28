@@ -151,6 +151,7 @@ class EmployedForm(forms.ModelForm):
         label="Fecha de ingreso",
         required=True,
         widget=forms.DateInput(
+            format='%Y-%m-%d',
             attrs={
                 'class':'form-control',
                 'type':'date',
@@ -164,7 +165,8 @@ class EmployedForm(forms.ModelForm):
     emp_ending_date = forms.DateTimeField(
         label="Fecha de egreso",
         required=False,
-        widget=forms.DateInput(
+        widget=forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
             attrs={
                 'class':'form-control',
                 'type':'datetime-local',

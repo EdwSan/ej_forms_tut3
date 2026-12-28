@@ -90,9 +90,7 @@
 
             <div class="col-md-4">
                 <label for="emp_joining_date" class="form-label">Fecha de ingreso:</label>
-                <!-- {{form.emp_joining_date.value|date:"d/m/Y"}} -->
-                <input type="date" value="{{form.emp_joining_date.value|date:'Y-m-d'}}" 
-                    id="emp_joining_date" name="emp_joining_date" class="form-control {% if form.emp_joining_date.errors %}is-invalid{% endif %}">
+                {{form.emp_joining_date}}
                 {% if form.emp_joining_date.errors %}
                 <div class="invalid-feedback">
                     {{form.emp_joining_date.errors}}
@@ -102,10 +100,7 @@
 
             <div class="col-md-4">
                 <label for="emp_ending_date" class="form-label">Fecha de egreso:</label>
-                <!-- {{form.emp_ending_date.value|date:'Y-m-d H:i'}} -->
-                <input class="form-control {% if form.emp_ending_date.errors %}is-invalid{% endif %}" 
-                    type="datetime-local" value="{{form.emp_ending_date.value|date:'Y-m-d H:i'}}" id="emp_ending_date" name="emp_ending_date">
-                <!-- Display emp_ending_date error -->
+                {{form.emp_ending_date}}
                 {% if form.emp_ending_date.errors %}
                 <div class="invalid-feedback">
                     {{form.emp_ending_date.errors}}
@@ -113,18 +108,19 @@
                 {% endif %}
             </div> 
 
-            <div class="border rounded m-2 p-1 col-md-4">
-                <label class="form-check-label" for="is_employed">Empleado ?:</label> 
-                {{form.is_employed}}
-                <!-- <input class="form-check-input {% if form.is_employed.errors %}is-invalid{% endif %}" 
-                    type="checkbox" value="{{form.is_employed.value|default_if_none:''}}" id="is_employed" name="is_employed"> -->
+            <div class="border rounded col-md-4 m-2 p-2 form-check form-switch">
+                <label class="form-check-label" for="is_employed">Empleado ?</label>
+                {{form.is_employed}} 
+                <!-- <input class="form-check-input m-2 p-2 {% if form.is_employed.errors %}is-invalid{% endif %}" 
+                    type="checkbox" value="{{form.is_employed.value}}" id="is_employed" name="is_employed"> -->
                 <!-- Display is_employed error -->
                 {% if form.is_employed.errors %}
-                <div class="invalid-feedback">
-                    {{form.is_employed.errors}}
-                </div>
+                    <div class="invalid-feedback">
+                        {{form.is_employed.errors}}
+                    </div>
                 {% endif %}
             </div>
+            
             <div class="border rounded m-2 p-1 col-md-6 row" >
                 <label for="employee_positions" class="form-label">Cargo:</label> <br>
                 <!-- {{form.employee_positions}} -->

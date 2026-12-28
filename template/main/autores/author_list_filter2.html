@@ -4,44 +4,45 @@
 
 {% block content %}
   
-<div class="container border rounded mt-2" style="background-color: #E3F2FD; border-radius: 5px;" >
-    <div class="row">
-        <span class="input-group-text p-2 " style="background-color: #8ec9f8;">
-            <div class="col-md-11" >
-                <h4>Lista de autores</h4>
-            </div>
-            <div class="col-md-1">
+  <div class="card m-1">
+
+        <div class="card-header text-bg-primary">
+
+            <div class="row p-2 ">
+                <div class="col-md-11" >
+                    <h4>Lista de autores</h4>
+                </div>
+                <div class="col-md-1">
                     <a href="{% url "author_create" %}">
                         <button  
-                            type="button" class="btn btn-outline-primary">
+                            type="button" class="btn btn-outline-info">
                             <span class="bi-plus-square-fill"></span>
                         </button>
                     </a>
+                </div>
             </div>
-        </span>
-    </div>
-
-    <div class="row">
-        {% if messages %}
-            <div class="my-3">                
-                {% for message in messages %}
-                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
-                        role="alert">
-                            {{message}}
-                            <button type="button" class="btn-close" 
-                                data-bs-dismiss="alert"
-                                aria-label="Close"/>
+            {% if messages %}
+                <div class="row">
+                    <div class="my-3">                
+                        {% for message in messages %}
+                            <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                                role="alert">
+                                    {{message}}
+                                    <button type="button" class="btn-close" 
+                                        data-bs-dismiss="alert"
+                                        aria-label="Close"/>
+                            </div>
+                        {% endfor %} 
                     </div>
-                {% endfor %} 
-            </div>
-        {% endif %}
-    </div>
-  
-    <div class="row">
-        <form method="GET" action="{% url 'author_list_filter2' %}">
-            {% csrf_token %}
-            <div class="col-md-12 table-responsive" >
-                
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card-body"  style="background-color: #E3F2FD;"> 
+
+            <form method="GET" action="{% url 'author_list_filter2' %}">
+                {% csrf_token %}
+                    
                 <div class="accordion" id="accordionExample">
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingOne" style="background-color: #8ec9f8;">
@@ -163,45 +164,46 @@
                         {% endfor %}
                     </tbody>
                 </table>
-            </div>
-        </form>
-    </div>
-    <div class="row">
-        <div class="col-md-12 text-center">
-            {% if is_paginated %}
-                <nav aria-label="Page navigation example">
-                    <ul class="pagination justify-content-center">
-                        {% if autores.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ autores.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}" aria-label="Previous">
-                                    <span aria-hidden="true">&laquo;</span>
-                                </a>
-                            </li>
-                        {% endif %}
-                        {% for num in autores.paginator.page_range %}
-                            {% if autores.number == num %}
-                                <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
-                            {% else %}
-                                
+            </form>
+        </div>
+
+        <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
+                {% if is_paginated %}
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination justify-content-center mt-2">
+                            {% if autores.has_previous %}
                                 <li class="page-item">
-                                    <a class="page-link" href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}">
-                                        {{ num }}
+                                    <a class="page-link" href="?page={{ autores.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}" aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
                                     </a>
                                 </li>
                             {% endif %}
-                        {% endfor %}
-                        {% if autores.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ autores.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}" aria-label="Next">
-                                    <span aria-hidden="true">&raquo;</span>
-                                </a>
-                            </li>
-                        {% endif %}
-                    </ul>
-                </nav>
-            {% endif %}
+                            {% for num in autores.paginator.page_range %}
+                                {% if autores.number == num %}
+                                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                {% else %}
+                                    
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}">
+                                            {{ num }}
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                            {% if autores.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ autores.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value|urlencode }}{% endif %}{% endfor %}" aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
         </div>
+
     </div>
+
 </div>
 
 

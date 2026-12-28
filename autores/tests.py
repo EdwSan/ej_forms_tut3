@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from django.test import TestCase
 
-from autores.forms import BookForm
+from autores.forms import BookForm, BookFormSingle
 from autores.management.commands.update_database import Actualizar_tabla_por_nombre
 from autores.models import Author, Book, City, Departament
 
@@ -50,6 +50,35 @@ class ActualizarTablaPorNombreTests(TestCase):
 
 
 class BookFormTests(TestCase):
+    def test_book_form_single_muestra_solo_autores_del_libro(self):
+        departament = Departament.objects.create(name="Departamento")
+        city = City.objects.create(name="Ciudad", departament=departament)
+        author = Author.objects.create(
+            first_name="MARY",
+            last_name="SMITH",
+            title="MS",
+            born_departament=departament,
+            born_city=city,
+        )
+        other_author = Author.objects.create(
+            first_name="PATRICIA",
+            last_name="JOHNSON",
+            title="MS",
+            born_departament=departament,
+            born_city=city,
+        )
+        book = Book.objects.create(name="Libro", isbn="123")
+        book.authors.add(author)
+
+        form = BookFormSingle(instance=book)
+
+        self.assertQuerySetEqual(
+            form.fields["authors"].queryset,
+            [author],
+            ordered=False,
+        )
+        self.assertNotIn(other_author, form.fields["authors"].queryset)
+
     def test_separa_autores_disponibles_y_asignados(self):
         departament = Departament.objects.create(name="Departamento")
         city = City.objects.create(name="Ciudad", departament=departament)

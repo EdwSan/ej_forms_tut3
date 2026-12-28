@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import AuthorForm, BookForm
+from .forms import AuthorForm, BookForm, BookFormSingle
 from .models import Author, Book, Departament, City
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -233,15 +233,15 @@ def book_detail(request, id):
 @login_required
 def book_delete(request, id):
     book = Book.objects.get(id=id)
-    book_form = BookForm(instance=book)
-    book_form.fields['name'].widget.attrs['disabled'] = True
-    book_form.fields['isbn'].widget.attrs['disabled'] = True
-    book_form.fields['authors'].widget.attrs['disabled'] = True
+    book_form_single  = BookFormSingle(instance=book)
+    book_form_single.fields['name'].widget.attrs['disabled'] = True
+    book_form_single.fields['isbn'].widget.attrs['disabled'] = True
+    book_form_single.fields['authors'].widget.attrs['disabled'] = True
     if request.method == 'POST':
         book.delete()
         messages.success(request, "Los datos han sido eliminados correctamente.")
         return redirect('book_list')
-    return render(request, 'main/autores/book_delete.html', {'book_form':book_form,'book':book})
+    return render(request, 'main/autores/book_delete.html', {'book_form_single':book_form_single,'book':book})
 
 
 # Utilizacon de clases para crear las vistas de 
