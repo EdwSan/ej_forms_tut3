@@ -188,47 +188,49 @@
         </form>
     </div>
     <!-- Visualizar el paginador y el número de autores mostrados. -->
-    <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
-        {% if is_paginated %}
-            <ul class="pagination justify-content-center">
-                {% if page_obj.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link"
-                        href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
-                            &laquo;
-                        </a>
-                    </li>
-                {% endif %}
-                {% for num in paginator.page_range %}
-                    {% if page_obj.number == num %}
-                        <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
-                    {% else %}
+    <div class="card-footer text-bg-info aling-items-center d-flex justify-content-center">
+        <div class="row">
+            {% if is_paginated %}
+                <ul class="pagination justify-content-center mb-0">
+                    {% if page_obj.has_previous %}
                         <li class="page-item">
                             <a class="page-link"
-                            href="?page={{ num }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
-                                {{ num }}
+                            href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                &laquo;
                             </a>
                         </li>
                     {% endif %}
-                {% endfor %}
-                {% if page_obj.has_next %}
-                    <li class="page-item">
-                        <a class="page-link"
-                        href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
-                            &raquo;
-                        </a>
-                    </li>
-                {% endif %}
-            </ul>
-            <div class="text-center mt-3">
-                <p>Mostrando {{ page_obj.start_index }} a {{ page_obj.end_index }} de {{ page_obj.paginator.count }} autores.</p>
-            </div>
-        {% endif %}
-        {% if not is_paginated %}
-            <div class="text-center mt-3">
-                <p>Mostrando todos los autores.</p>
-            </div>
-        {% endif %}
+                    {% for num in paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                href="?page={{ num }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                    {{ num }}
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link"
+                            href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.lists %}{% if key != 'page' %}{% for v in value %}&{{ key }}={{ v|urlencode }}{% endfor %}{% endif %}{% endfor %}">
+                                &raquo;
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+                <div class="row text-center mb-0">
+                    <p>Mostrando {{ page_obj.start_index }} a {{ page_obj.end_index }} de {{ page_obj.paginator.count }} autores.</p>
+                </div>
+            {% endif %}
+            {% if not is_paginated %}
+                <div class="text-center mt-2">
+                    <p>Mostrando todos los autores.</p>
+                </div>
+            {% endif %}
+        </div>
     </div>
 </div>
 {% endblock content %}

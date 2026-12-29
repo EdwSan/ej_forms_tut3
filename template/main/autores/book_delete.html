@@ -10,39 +10,26 @@
     <div class="card">
 
         <div class="card-header text-bg-primary">
-            <h4>Desea eliminar el Libro {{book.name}}?</h4>
+            <h4>Desea eliminar el Libro {{ form.name.value }}?</h4>
         </div>
         
         <div class="card-body"  style="background-color: #E3F2FD;">  
 
-            <div class="row">
+            <!-- {{ form.as_div }}  -->
 
-                {{book_form_single}}                    
-                <!-- <div class="col-md-5">
-                    {{ book_form_single.name|as_crispy_field }}
-                </div>                    
+            {% crispy form %}
 
-                <div class="col-md-5">
-                    {{ book_form_single.isbn|as_crispy_field }}
-                </div>                    
+         </div>  
 
-                <div class="col-md-5">
-                    {{ book_form_single.authors|as_crispy_field }}
-                </div>                     -->
-
-
-            </div>
-        </div>
-
-        <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
-            <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
-                <span class="bi bi-x-circle"></span>
-                Cancelar
-            </a>
+        <div class="card-footer text-bg-info aling-items-center d-flex justify-content-end">
             <button type="submit" class="btn btn-outline-danger mx-2 col-md-2">
                 <span class="bi bi-trash"></span>
                 Eliminar
             </button>
+            <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                <span class="bi bi-x-circle"></span>
+                Cancelar
+            </a>
         </div>
 
     </div>

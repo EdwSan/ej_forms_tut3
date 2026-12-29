@@ -103,16 +103,16 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 
 
 # Configuracion para Postgree Local
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#         'NAME': 'biblioteca',
-#         'USER': 'postgres',
-#         'PASSWORD': 'Colombiana12',
-#         'HOST': '127.0.0.1',
-#         'DATABASE_PORT': '5435',
-#     }
-# }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'biblioteca',
+        'USER': 'postgres',
+        'PASSWORD': 'Colombiana12',
+        'HOST': '127.0.0.1',
+        'DATABASE_PORT': '5435',
+    }
+}
 
 # Configuracion para MySql Local
 # DATABASES = {
@@ -140,9 +140,9 @@ WSGI_APPLICATION = 'ej_forms_tut3.wsgi.application'
 
 # Configuracion para Postgree en 
 # SERVIDOR DE RAILWAY
-DATABASES = {
-    'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
-}
+# DATABASES = {
+#     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
+# }
 
 
 # Password validation

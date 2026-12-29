@@ -190,19 +190,19 @@
         </form>
     </div>
     <!-- Visualizar el paginador y el número de autores mostrados. -->
-    <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
+    <div class="card-footer text-bg-info d-flex flex-column align-items-center">
         {% if is_paginated %}
-            <nav aria-label="Page navigation ">
-
+            <div class="w-100 text-center">
                 <span class="text-muted">
                     Mostrando {{ autores.paginator.count }} autores
                     {% if autores.paginator.count > 0 %}
                         (página {{ autores.number }} de {{ autores.paginator.num_pages }})
                     {% endif %} 
                 </span>
-
-                {% comment %} Paginación con preservación de filtros y orden {% endcomment %}
-                <ul class="pagination justify-content-center">
+            </div>
+            {% comment %} Paginación con preservación de filtros y orden {% endcomment %}
+            <nav aria-label="Page navigation" class="w-100">
+                <ul class="pagination justify-content-center mb-0">
                     {% if autores.has_previous %}
                         <li class="page-item">
                             <a class="page-link"
@@ -232,7 +232,6 @@
                         </li>
                     {% endif %}
                 </ul>
-
             </nav>
         {% endif %}
     </div>

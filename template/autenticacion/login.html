@@ -1,59 +1,62 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="card border-primary mt-3 mb-3 col-md-6">
-    <div class="container ">
-        {% if messages %}
-            <div class="my-3">                
-                {% for message in messages %}
-                    <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
-                        role="alert">
-                            {{message}}
-                            <button type="button" class="btn-close" 
-                                data-bs-dismiss="alert"
-                                aria-label="Close"/>
-                    </div>
-                {% endfor %} 
-            </div>
-        {% endif %}
-        <form method="post" action="{% url "login" %}" class="row" >
-            {% csrf_token %}
 
-            <span class="input-group-text mb-2 bg-primary">
-                <h4>Login de usuario</h4>
-            </span>
+<form method="post" action="{% url "login" %}"  >
+    {% csrf_token %}
+    <div class="card m-1">
 
-            <div class="col-md-12">
-                <label for="username" class="form-label">Username and Email</label>
-                <input type="text" class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
-                    id="username" name="username" placeholder="Enter your username" 
-                    value="{{form.username.value|default_if_none:''}}">
-                            <!-- Display usernmae error -->
-                {% if form.username.errors %}
-                    <div class="invalid-feedback">
-                        {{form.username.errors}}
-                    </div>
-                {% endif %}
-            </div>
-
-            <div class="col-md-12">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" 
-                    id="password" name="password" placeholder="Enter your password"
-                    value="{{form.password.value|default_if_none:''}}">
-            </div>
-            
-            <span class="input-group-text mt-2">
-                <div class="col align-items-start">
-                    <button type="submit" class="btn btn-primary col-md-2">
-                        Enviar
-                    </button>
-                    
-                    <a href="{% url 'home' %}" class="btn btn-primary col-md-2">Cancelar</a>
-                    
+        <div class="card-header text-bg-primary">            
+            <div class="row p-2 ">
+                <div class="col-md-11" >
+                    <h4>Login de usuario</h4>
                 </div>
-            </span>
-        </form>
+            </div>        
+            {% if messages %}
+                <div class="my-3">                
+                    {% for message in messages %}
+                        <div class="alert alert-{{message.tags}} alert-dismissible fade show" 
+                            role="alert">
+                                {{message}}
+                                <button type="button" class="btn-close" 
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close"/>
+                        </div>
+                    {% endfor %} 
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card-body"  style="background-color: #E3F2FD;"> 
+                <div class="col-md-12">
+                    <label for="username" class="form-label">Username and Email</label>
+                    <input type="text" class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                        id="username" name="username" placeholder="Enter your username" 
+                        value="{{form.username.value|default_if_none:''}}">
+                                <!-- Display usernmae error -->
+                    {% if form.username.errors %}
+                        <div class="invalid-feedback">
+                            {{form.username.errors}}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-12">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" 
+                        id="password" name="password" placeholder="Enter your password"
+                        value="{{form.password.value|default_if_none:''}}">
+                </div>
+        </div>
+
+        <div class="card-footer text-bg-info aling-items-center d-flex justify-content-end">
+            <button type="submit" class="btn btn-outline-primary mx-2 col-md-2 ">
+                Enviar
+            </button>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary mx-2 col-md-2">Cancelar</a>   
+        </div>
+
     </div>
-</div>
+</form>
+
 {% endblock content %}

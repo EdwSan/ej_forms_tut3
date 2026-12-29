@@ -1,5 +1,6 @@
 {%extends 'base.html'%}
 {% load crispy_forms_tags %}
+
 {% block title %}Book{% endblock title %}
 
 {% block content %}
@@ -19,21 +20,35 @@
         
         <div class="card-body"  style="background-color: #E3F2FD;">  
             <div class="row">
+                <p class="text-muted">
+                    <small>Los campos marcados con <span class="text-danger">*</span> son obligatorios.</small>
+                </p>          
                 
-                {{book_form}}
+                <!-- {{ form.as_div }}  -->
+                {% crispy form %}
+
+<!--                 <div class="col-md-5">
+                    {{ form.name|as_crispy_field }}
+                </div>
+                <div class="col-md-5">
+                    {{ form.isbn|as_crispy_field }}
+                </div>
+                <div class="col-md-12">
+                    {{ form.authors|as_crispy_field }}
+                </div> -->
 
             </div>
         </div>
 
-        <div class="card-footer text-bg-info fg-2 aling-items-center d-flex justify-content-center">
-            <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
-                <span class="bi bi-x-circle"></span>
-                Cancelar
-            </a>
+        <div class="card-footer text-bg-info aling-items-center d-flex justify-content-end">
             <button type="submit" class="btn btn-outline-primary mx-2 col-md-2">
                 <span class="bi bi-check-circle"></span>
                 Enviar
             </button>
+            <a href="{% url "book_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">
+                <span class="bi bi-x-circle"></span>
+                Cancelar
+            </a>
         </div>
 
     </div>

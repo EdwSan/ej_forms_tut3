@@ -102,21 +102,24 @@
                 </div>
                 {% endif %}
             </div>
+
             <div class="border rounded m-2 p-1 col-md-6 row" >
-                <label for="employee_positions" class="form-label">Cargo:</label>
+                <label for="employee_positions" class="form-label">Cargo:</label> <br>
                 <!-- {{form.employee_positions}} -->
-                <div class="col ms-3">
-                    {% for item in form.employee_positions %}
-                        <label for="employee_positions" class="form-label row {% if form.is_employed.errors %}is-invalid{% endif %}">{{ item }}</label>
-                    {% endfor %}
-                </div>
-                <!-- Display is_employed error -->
+                {% for item in form.employee_positions %}
+                    <label class="form-label {% if form.employee_positions.errors %}is-invalid{% endif %}" 
+                        style="width: 300px;" 
+                        id="employee_positions" name="employee_positions" >
+                        {{item|default_if_none:''}}
+                    </label>
+                {% endfor %}
+                <!-- Display employee_positions error -->
                 {% if form.employee_positions.errors %}
                     <div class="invalid-feedback">
                         {{form.employee_positions.errors}}
                     </div>
                 {% endif %}
-            </div>
+            </div> 
 
             <span class="input-group-text d-flex p-1 flex-row-reverse" style="background-color: #8ec9f8;">
                 <a href="{% url "employe_list" %}" class="btn btn-outline-secondary mx-2 col-md-2">

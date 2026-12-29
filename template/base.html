@@ -61,21 +61,8 @@
                         Menu Autores
                       </a>
                       <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="{% url "author_list" %}">
-                          Lista Autores sencilla</a>
-                        </li>
-                        <li><a class="dropdown-item" href="{% url "author_list_filter" %}">
-                          Lista autores filtro 1</a>
-                        </li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="{% url "author_list_filter2" %}">
-                          Lista autores filtro 2</a>
-                        </li>
-                        <li><a class="dropdown-item" href="{% url "author_list_filter3" %}">
-                          Lista autores filtro 3</a>
-                        </li>
                         <li><a class="dropdown-item" href="{% url "author_list_filter4" %}">
-                          Lista autores filtro 4 con clase</a>
+                          Lista autores con filtro con clase</a>
                         </li>
                       </ul>
                   </li>
@@ -83,15 +70,18 @@
                     <li class="nav-item">
                       <a class="nav-link" href="{% url "book_list" %}">Libros</a>
                     </li>
+
                     <li class="nav-item">
                       <a class="nav-link" href="{% url "employe_list" %}">Empleados</a>
                     </li>
+
                     <li class="nav-item">
                       <form action="{% url "logout" %}" method="post">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-link nav-link">Salir</button>
                       </form>
                     </li>
+                    
                 {% else %}
                   <li class="nav-item">
                     <a class="nav-link" href="{% url "login" %}">Autenticarse</a>
